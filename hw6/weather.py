@@ -1,4 +1,5 @@
 import requests
+import json
 
 ZIP_URL = "https://api.zippopotam.us/us/{zip_code}"
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
@@ -21,6 +22,24 @@ WMO_CODES = {
 
 # AI-written (from P2)
 
+# Load --> change --> save requirement (saves location so it doesn't have to go to Zippopotam everytime)
+# reads previously saved locations from the JSON file
+def load_locations():
+    try:
+        with open("locations.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+
+# adds a new location to the JSON file
+def save_location(location):
+    locations = load_locations()
+    locations.append(location)
+
+    with open("locations.json", "w") as file:
+        json.dump(locations, file, indent=4)
+
 # this function converts zipcodes in the US to coordinates, and returns a dictionary with city, state, latitude, and longitude
 def zip_to_coordinates(zip_code: str) -> dict:
     """Convert a US ZIP code to coordinates and place info.
@@ -31,6 +50,14 @@ def zip_to_coordinates(zip_code: str) -> dict:
     # strips whitespace from the ZIP code
     zip_code = str(zip_code).strip()
 
+    # check if the ZIP code is already saved
+    locations = load_locations()
+
+    for location in locations:
+        if location["zip"] == zip_code:
+            print("Using saved location")
+            return location
+
     resp = requests.get(ZIP_URL.format(zip_code=zip_code), timeout=10) # ask api for zip code info, 10 sec timeout
     if resp.status_code == 404: # if zip code isnt found, raise rror
         raise ValueError(f"Unknown ZIP code: {zip_code}") # send error message back to app.py
@@ -38,13 +65,16 @@ def zip_to_coordinates(zip_code: str) -> dict:
 
     data = resp.json()
     place = data["places"][0] # get first place from list from api response
-    return {
+    location = {
         "zip": data["post code"],
         "city": place["place name"],
         "state": place["state abbreviation"],
         "latitude": float(place["latitude"]),
         "longitude": float(place["longitude"]),
     }
+    save_location(location)
+    print("Saved new location")
+    return location
 
 
 # AI-written (from P2)

@@ -1,0 +1,23 @@
+[
+    {
+        "zip": "98105",
+        "city": "Seattle",
+        "state": "WA",
+        "latitude": 47.6633,
+        "longitude": -122.3022
+    },
+    {
+        "zip": "94611",
+        "city": "Oakland",
+        "state": "CA",
+        "latitude": 37.8471,
+        "longitude": -122.2223
+    },
+    {
+        "zip": "98006",
+        "city": "Bellevue",
+        "state": "WA",
+        "latitude": 47.5614,
+        "longitude": -122.1552
+    }
+]
