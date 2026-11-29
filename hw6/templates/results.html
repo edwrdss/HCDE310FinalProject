@@ -1,0 +1,38 @@
+<!-- AI-written -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Weather</title>
+</head>
+<body>
+    <p><a href="/">Home</a></p>
+
+    <!-- Shows an error or "no results" note only if app.py sent one -->
+    {% if message %}
+        <p>{{ message }}</p>  <!-- shows the message from app.py if error is raised -->
+    {% endif %}
+
+    <h1>Weather for {{ weather.city }}, {{ weather.state }} ({{ zip_code }})</h1> <!-- shows weather found for given zip code -->
+
+    <!-- Each line only appears if the weather API gave us that piece of info -->
+    <p>It's {{ weather.summary }}.</p>
+    <ul>
+        {% if weather.temperature_f is not none %} <!-- if temp is there, display it -->
+            <li>Temperature: {{ weather.temperature_f }}°F</li>
+        {% endif %}
+        {% if weather.feels_like_f is not none %} <!-- if temp feels like is there, display it -->
+            <li>Feels like: {{ weather.feels_like_f }}°F</li>
+        {% endif %}
+        {% if weather.wind_mph is not none %} <!-- if wind is there, display it -->
+            <li>Wind: {{ weather.wind_mph }} mph</li>
+        {% endif %}
+        {% if weather.humidity_pct is not none %} <!-- if humidity is there, display it -->
+            <li>Humidity: {{ weather.humidity_pct }}%</li>
+        {% endif %}
+    </ul>
+
+    <h2>Recipes</h2>
+    <p>Finding recipes... (flow coming soon)</p>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find a Recipe for Your Current Weather!</title>
+</head>
+<body>
+  <h1>What's your zip code?</h1>
+  {% if message %}<p>{{ message }}</p>{% endif %}
+  <form action="/results" method="get">
+    <label for="q">Zip code</label>
+    <input type="text" id="q" name="q">
+    <button type="submit">Search</button>
+  </form>
+</body>
+</html>
