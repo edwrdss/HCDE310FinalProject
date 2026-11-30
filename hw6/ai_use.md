@@ -386,6 +386,6 @@
 All our code is AI written which we have marked.  
 
 #### Reflection
-Working with AI this time was lot smoother since we had more direction of what we were going to do and feedback from P2. This let us inform our prompts towards AI to be a lot clearer. Additionally, it wasn't as much of a nuisance as last time and actually aided us in our construction of weather.py and app.py. 
+Working with AI this time was lot smoother since we had more direction of what we were going to do and feedback from P2. This let us inform our prompts towards AI to be a lot clearer. Additionally, it wasn't as much of a nuisance as last time and actually aided us in our construction of weather.py and app.py. We also verified everything that AI wrote and made sure that it worked properly by testing and trying to break the app, putting in manual inputs and making sure we received the correct outputs.
 
 

@@ -20,7 +20,7 @@ WMO_CODES = {
     95: "stormy", 96: "stormy", 99: "stormy",
 }
 
-# AI-written (from P2)
+# AI-written (from P2) -----
 
 # Load --> change --> save requirement (saves location so it doesn't have to go to Zippopotam everytime)
 # reads previously saved locations from the JSON file
@@ -76,6 +76,7 @@ def zip_to_coordinates(zip_code: str) -> dict:
     print("Saved new location")
     return location
 
+# -----
 
 # AI-written (from P2)
 

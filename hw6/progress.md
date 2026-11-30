@@ -11,15 +11,6 @@ Screen recording showing a demo of the homepage, a user typing in a zip code and
 ## What's left for P3: 
 
 | Priority | The task |
-|---------|----------|
-| 1 | Figure out recipe-weather matches- we will create the matches ourselves |
-| 2 | Connect to RecipeAPI so user will recieve their four recommended recipes | 
-| 3 | Test with our 3 people from the audience | 
-| 4 | Work on HTML so our app visually looks better & cleaner | 
-
-What's left for P3:
-
-| Priority | The task |
 |----------|----------|
 | 1 | Create our own weather-to-recipe matches by filling in the keyword lists in reccomendations.py |
 | 2 | Connect to RecipeAPI so users receive their four recommended recipes |
