@@ -16,7 +16,7 @@ JSON doesn't exist:
 - load_locations() will catch whether or not the JSON exists looking for a FileNotFoundError, and if it's caught, it will return []. This makes it so that Zipoppotam will be called since there's nothing to loop over, and then the location found will be saved using save_location() and "w" which creates the json file if it doesn't already exist
 
 One small change:
-- 
+- One small change that I could make is that when something from the json that already exists is printed, we still print "Using saved location," but add the zip code as a part of it so that the user has more clarity of what they inputted and more knowledge of what is being used.
 
 Commit link: https://github.com/edwrdss/HCDE310FinalProject/commit/286064300ec6137a6c1e21f80582aeaa38d98aa7#diff-0ea5f5b08678288d6593e1d3d9912c3fee218284643684aaba7c34627ac6d0f6
 
