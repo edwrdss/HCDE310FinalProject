@@ -5,7 +5,7 @@ What it does: The results() function gets the zip code the user types in, calls 
 What happens if (errors): This function does handle cases if the input is empty or invalid, which are the two if-statement lines. The user will get a message telling them their zip is invalid or to enter a zip code. If the API fails to retrieve the corresponding weather data, they will also get a message that tells them the API didn’t work. If the JSON file doesn’t exist, then [] is returned from load_location in weather.py (because the weather_data line calls get_weather_for_zip --> zip_to_coordinates which uses load_locations to open locations.json). Also, after [] is returned, Zippotum gets the location info and save_location() saves it.
 One small change: A change I could make is maybe making the error messages more specific to help the user, like the invalid zip code message (line 24).
 
-Commit link: 
+Commit link: https://github.com/edwrdss/HCDE310FinalProject/commits/main/hw6/cc2_prep_%3CSE%3E.md
 
 HW5- 
 
