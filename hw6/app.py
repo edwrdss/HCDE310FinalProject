@@ -22,7 +22,6 @@ def results():
         return render_template("home.html", message="Please enter a ZIP code.")
     if (len(zip_code) != 5 or not zip_code.isdigit()): # Checks if ZIP code is wrong length/has something other than digits
         return render_template("home.html", message="Invalid ZIP code entered.")
-
     
     # 2: zip --> weather
     try:
