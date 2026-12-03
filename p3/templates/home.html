@@ -1,0 +1,36 @@
+<!-- AI-written -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a Recipe for Your Current Weather!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">🥕 What's Cooking?</a>
+    <a class="nav-link" href="/">Home</a>
+  </header>
+
+  <main class="page">
+    <section class="card hero">
+      <span class="badge" aria-hidden="true">🍓</span>
+      <p class="hero-emoji" aria-hidden="true">🥬 🍋 🍅</p>
+      <h1>What's cooking in your location?</h1>
+      <p class="lede">Tell us your ZIP code and we'll find recipes that match the weather outside your window.</p>
+
+      <!-- shows an error from app.py (empty or invalid ZIP, API trouble) -->
+      {% if message %}<p class="message" role="alert">{{ message }}</p>{% endif %}
+
+      <form class="zip-form" action="/results" method="get">
+        <label for="q">Enter your ZIP code</label>
+        <input type="text" id="q" name="q" inputmode="numeric" autocomplete="postal-code" placeholder="98105">
+        <button class="button" type="submit">Go!</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="produce-row" aria-hidden="true">🍅 🥕 🍋 🍓 🥦 🍑 🥑 🍆</footer>
+</body>
+</html>

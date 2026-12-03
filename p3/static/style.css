@@ -1,0 +1,239 @@
+/* AI-written */
+
+/* ---------- Colors and basics ---------- */
+:root {
+  --cream: #FFFBE8;        /* page background */
+  --butter: #FFF3C2;       /* cards and soft sections */
+  --butter-deep: #FFE98A;  /* borders and chips */
+  --pink: #FF2E93;         /* hot pink for decoration */
+  --pink-deep: #D6006F;    /* hot pink for buttons and text (easier to read) */
+  --pink-soft: #FFE0F0;    /* light pink for message boxes */
+  --ink: #3B2A22;          /* warm dark brown for text */
+  --ink-soft: #6B564A;     /* softer brown for small text */
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: ui-rounded, "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* tiny pink polka dots */
+  background-image: radial-gradient(rgba(255, 46, 147, 0.12) 2px, transparent 2px);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+a { color: var(--pink-deep); }
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--butter);
+  border-bottom: 4px solid var(--pink);
+}
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--ink);
+}
+.nav-link { font-weight: 700; text-decoration: none; }
+.nav-link:hover, .nav-link:focus-visible { text-decoration: underline; }
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.produce-row {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 0.6rem;
+  padding: 1rem 0 1.5rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative;
+  background: var(--butter);
+  border: 3px solid var(--butter-deep);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+/* little emoji badge on a card's corner */
+.badge {
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-size: 1.9rem;
+  background: var(--cream);
+  border: 3px solid var(--butter-deep);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Message box (errors and notes) ---------- */
+.message {
+  background: var(--pink-soft);
+  border: 2px solid var(--pink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+  font-weight: 700;
+}
+
+/* ---------- Home page ---------- */
+.hero { text-align: center; padding: 2.5rem 1.5rem; }
+.hero-emoji { font-size: 2.6rem; margin: 0 0 0.5rem; }
+.lede { color: var(--ink-soft); font-size: 1.1rem; margin: 0 0 1.5rem; }
+
+.zip-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.zip-form label {
+  flex-basis: 100%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.zip-form input {
+  font: inherit;
+  font-size: 1.3rem;
+  width: 11rem;
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--butter-deep);
+  border-radius: 12px;
+}
+.zip-form input:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+  border-color: var(--pink);
+}
+
+.button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 0.65rem 1.6rem;
+  color: #fff;
+  background: var(--pink-deep);
+  border: 3px solid var(--pink-deep);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.button:hover { background: var(--pink); border-color: var(--pink); }
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Results page: weather ---------- */
+.weather { margin-bottom: 2.5rem; }
+.weather-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.weather-icon { font-size: 4rem; line-height: 1; }
+.temp { font-size: 3rem; font-weight: 800; line-height: 1; margin: 0; color: var(--pink-deep); }
+.place { margin: 0; font-size: 1.1rem; color: var(--ink-soft); }
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.stats li {
+  background: #fff;
+  border: 2px solid var(--butter-deep);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 700;
+}
+
+/* ---------- Results page: recipes ---------- */
+.section-title { margin: 0 0 1.5rem; }
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+.recipe { padding-top: 2rem; }
+.recipe h3 { margin-bottom: 0.6rem; }
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chips li {
+  background: #fff;
+  border: 2px solid var(--butter-deep);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.recipe .description { color: var(--ink-soft); margin: 0 0 0.75rem; }
+
+details {
+  background: #fff;
+  border: 2px solid var(--butter-deep);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+  margin-top: 0.6rem;
+}
+summary { cursor: pointer; font-weight: 800; color: var(--pink-deep); }
+summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+details ul, details ol { margin: 0.6rem 0 0.4rem; padding-left: 1.3rem; }
+details li { margin-bottom: 0.35rem; }
+
+.back-link { display: inline-block; margin-top: 2rem; font-weight: 800; }
+
+/* ---------- Small touch of motion (turned off if the user prefers less) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-emoji, .weather-icon { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 520px) {
+  .site-header { padding: 0.8rem 1rem; }
+  .card { padding: 1.25rem; }
+  .produce-row { font-size: 1.4rem; letter-spacing: 0.35rem; }
+}

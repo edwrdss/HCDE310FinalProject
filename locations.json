@@ -1,0 +1,37 @@
+[
+    {
+        "zip": "94611",
+        "city": "Oakland",
+        "state": "CA",
+        "latitude": 37.8471,
+        "longitude": -122.2223
+    },
+    {
+        "zip": "98195",
+        "city": "Seattle",
+        "state": "WA",
+        "latitude": 47.6564,
+        "longitude": -122.3048
+    },
+    {
+        "zip": "98105",
+        "city": "Seattle",
+        "state": "WA",
+        "latitude": 47.6633,
+        "longitude": -122.3022
+    },
+    {
+        "zip": "12345",
+        "city": "Schenectady",
+        "state": "NY",
+        "latitude": 42.8333,
+        "longitude": -74.058
+    },
+    {
+        "zip": "95611",
+        "city": "Citrus Heights",
+        "state": "CA",
+        "latitude": 38.7072,
+        "longitude": -121.28
+    }
+]

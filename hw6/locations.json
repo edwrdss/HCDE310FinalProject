@@ -19,5 +19,19 @@
         "state": "WA",
         "latitude": 47.5614,
         "longitude": -122.1552
+    },
+    {
+        "zip": "75054",
+        "city": "Grand Prairie",
+        "state": "TX",
+        "latitude": 32.5907,
+        "longitude": -97.0405
+    },
+    {
+        "zip": "92620",
+        "city": "Irvine",
+        "state": "CA",
+        "latitude": 33.7009,
+        "longitude": -117.7564
     }
 ]
