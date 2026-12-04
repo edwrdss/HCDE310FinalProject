@@ -18,7 +18,7 @@ def results():
     # 1: read zip code
     zip_code = (request.values.get("q") or "").strip()
 
-    if zip_code is None or zip_code.strip() == "": # no zip entered
+    if zip_code is None or zip_code.strip() == "": # no value was received at all or string was received but there wasn't anything
         return render_template("home.html", message="Please enter a ZIP code.")
     if (len(zip_code) != 5 or not zip_code.isdigit()): # Checks if ZIP code is wrong length/has something other than digits
         return render_template("home.html", message="Invalid ZIP code entered.")
