@@ -33,5 +33,12 @@
         "state": "CA",
         "latitude": 33.7009,
         "longitude": -117.7564
+    },
+    {
+        "zip": "98275",
+        "city": "Mukilteo",
+        "state": "WA",
+        "latitude": 47.9199,
+        "longitude": -122.3019
     }
 ]
