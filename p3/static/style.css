@@ -222,6 +222,13 @@ details li { margin-bottom: 0.35rem; }
 
 .back-link { display: inline-block; margin-top: 2rem; font-weight: 800; }
 
+#map {
+  height: 280px;
+  margin-bottom: 2.5rem;
+  border: 3px solid var(--butter-deep);
+  border-radius: var(--radius);
+}
+
 /* ---------- Small touch of motion (turned off if the user prefers less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero-emoji, .weather-icon { animation: bob 3s ease-in-out infinite; }

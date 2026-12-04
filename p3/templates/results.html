@@ -46,6 +46,36 @@
       </ul>
     </section>
 
+    <!-- map of the ZIP code's location, drawn with Leaflet -->
+    {% if weather.latitude is defined and weather.longitude is defined %}
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+      <div id="map" aria-label="Map of {{ weather.city }}, {{ weather.state }}"
+           data-lat="{{ weather.latitude }}"
+           data-lon="{{ weather.longitude }}"
+           data-label="{{ weather.city }}: {{ weather.summary }}">
+        The map couldn't load.
+      </div>
+
+      <script>
+        if (window.L) {
+          const box = document.getElementById("map");
+          const spot = [Number(box.dataset.lat), Number(box.dataset.lon)];
+          box.textContent = "";
+
+          const map = L.map(box).setView(spot, 12);
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap contributors"
+          }).addTo(map);
+
+          const label = document.createElement("span");
+          label.textContent = box.dataset.label;
+          L.marker(spot).addTo(map).bindPopup(label).openPopup();
+        }
+      </script>
+    {% endif %}
+
     {% if recipes %}
       <h2 class="section-title">Recipes to match your weather</h2>
 

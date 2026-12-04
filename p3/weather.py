@@ -150,4 +150,8 @@ def get_weather_for_zip(zip_code):
     weather = get_current_weather(place["latitude"], place["longitude"]) # reutrns dict of current weather 
     weather["city"] = place["city"]
     weather["state"] = place["state"]
+
+    weather["latitude"] = place["latitude"]
+    weather["longitude"] = place["longitude"]
+    
     return weather # send to app.py where fuction is called

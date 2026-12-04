@@ -1,7 +1,7 @@
 # food keywords for each temperature band (these come from temperature_band() in weather.py)
 TEMP_KEYWORDS = {
     "freezing": ["soup", "stew", "warming", "casserole", "cheesy", "noodles", "rich", "decadent", "comforting"],
-    "cold": ["comfort food", "stew", "soup", "pasta bake", "curry", "baked", "hearty", "rich", "warm", "comforting"],
+    "cold": ["comfort food", "stew", "soup", "pasta bake", "curry", "baked", "hearty", "rich", "warm", "comforting", "vegetables", "curry", "cheesy", "bake", "casserole", "roasted", "slow-cooked", "savory", "spicy"],
     "mild": ["pasta", "sandwich", "stir fry", "salad", "grilled", "roasted", "burger", "pizza", "hearty", "earthy"],
     "warm": ["salad", "grilled", "tacos", "refreshing", "tangy", "seared", "savory", "charred", "fresh"],
     "hot": ["refreshing", "noodles", "salad", "summery", "summer", "zesty", "bright", "fresh"],

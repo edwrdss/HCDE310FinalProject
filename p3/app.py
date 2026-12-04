@@ -45,7 +45,7 @@ def results():
     if len(keywords) == 0:
         return render_template("home.html", message="We had an error matching the weather to recipes. Please try again!")
     
-    # 4: keywords --> up to 4 recipes
+    # 4: keywords --> up to 6 recipes
     try:
         found = recipes.find_recipes(keywords)  # returns a dict, the list is under "recipes"
     except Exception:

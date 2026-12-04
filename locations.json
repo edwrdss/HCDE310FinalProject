@@ -33,5 +33,33 @@
         "state": "CA",
         "latitude": 38.7072,
         "longitude": -121.28
+    },
+    {
+        "zip": "77984",
+        "city": "Shiner",
+        "state": "TX",
+        "latitude": 29.428,
+        "longitude": -97.164
+    },
+    {
+        "zip": "23139",
+        "city": "Powhatan",
+        "state": "VA",
+        "latitude": 37.5564,
+        "longitude": -77.8798
+    },
+    {
+        "zip": "45679",
+        "city": "Seaman",
+        "state": "OH",
+        "latitude": 38.9621,
+        "longitude": -83.5936
+    },
+    {
+        "zip": "94303",
+        "city": "Palo Alto",
+        "state": "CA",
+        "latitude": 37.4673,
+        "longitude": -122.1388
     }
 ]
