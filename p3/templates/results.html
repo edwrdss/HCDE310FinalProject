@@ -1,4 +1,3 @@
-
 <!-- AI-written -->
 <!DOCTYPE html>
 <html lang="en">
@@ -120,8 +119,12 @@
 
     <!-- Recipe recommendations -->
     {% if recipes %}
-      <h2 class="section-title">On today's menu</h2>
-      <p class="section-note">Recipes inspired by the weather outside.</p>
+      <div class="section-head" id="recipes">
+        <div>
+          <h2 class="section-title">On today's menu</h2>
+          <p class="section-note">Recipes inspired by the weather outside.</p>
+        </div>
+      </div>
 
       <div class="recipes">
         {% for recipe in recipes %}
@@ -190,7 +193,23 @@
       </div>
     {% endif %}
 
-    <a class="button back-link" href="/">← Try another ZIP code</a>
+    <div class="actions">
+      <a class="button button-outline back-link" href="/">← Try another ZIP code</a>
+
+      <!-- Shuffle: asks for this same ZIP again, plus the ids of the recipes already shown so we pick new ones -->
+      {% if recipes %}
+        <form class="shuffle-form" method="get" action="/results#recipes">
+          <input type="hidden" name="q" value="{{ zip_code }}">
+          <input type="hidden" name="seen" value="{{ seen_ids|default('') }}">
+          <button class="button button-primary" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/>
+            </svg>
+            Shuffle recipes
+          </button>
+        </form>
+      {% endif %}
+    </div>
   </main>
 
   <footer class="site-footer">

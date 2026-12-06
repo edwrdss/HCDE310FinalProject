@@ -46,8 +46,13 @@ def results():
         return render_template("home.html", message="We had an error matching the weather to recipes. Please try again!")
     
     # 4: keywords --> up to 6 recipes
+    # "seen" holds the ids of recipes already shown, sent back by the Shuffle button so the user gets new ones
+    seen = [
+        s.strip() for s in (request.args.get("seen") or "").split(",")
+        if s.strip() and len(s.strip()) <= 64   # ignore blanks and anything suspiciously long
+    ]
     try:
-        found = recipes.find_recipes(keywords)  # returns a dict, the list is under "recipes"
+        found = recipes.find_recipes(keywords, exclude_ids=seen)  # returns a dict, the list is under "recipes"
     except Exception:
         # still show the weather, just tell the user the recipes didn't load
         return render_template(
@@ -64,12 +69,16 @@ def results():
     if not recipe_list:
         message = "We couldn't find recipes for this weather. Try a different ZIP code!"
 
+    # remember what the user has seen so far (newest last), keeping only the most recent 30 so the link stays short
+    seen_ids = (seen + [str(r["id"]) for r in recipe_list])[-30:]
+
     return render_template(
         "results.html",
         zip_code=zip_code,
         weather=weather_data,
         recipes=recipe_list,
         message=message,
+        seen_ids=",".join(seen_ids),  # the Shuffle button sends this back as "seen"
     )
 
 

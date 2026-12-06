@@ -142,11 +142,14 @@ def search_recipes(keyword, per_page=RECIPE_COUNT):
 # goes through the keywords in order. RecipeAPI sends results alphabetically, so for each keyword we grab
 # FETCH_COUNT recipes from a random page, shuffle them, and take up to PER_KEYWORD, so you get different recipes each search.
 # then it tops up from the leftovers and shuffles the final list.
+# exclude_ids = ids of recipes the user has already seen (used by the "Shuffle recipes" button) so they get new ones.
 # No fallback: if nothing matches, the list is empty and app.py shows its "couldn't find recipes" message.
-def find_recipes(keywords, count=RECIPE_COUNT, per_keyword=PER_KEYWORD, fetch_count=FETCH_COUNT):
+def find_recipes(keywords, count=RECIPE_COUNT, per_keyword=PER_KEYWORD, fetch_count=FETCH_COUNT, exclude_ids=None):
+    already_seen = {str(i) for i in (exclude_ids or [])}  # recipes to avoid (ids as text so they always compare the same way)
     recipes, seen_ids = [], set()   # recipes we're keeping, and their ids (so we never add the same one twice)
     tried, used = [], []            # keywords we searched, and the ones that actually gave us recipes
-    leftovers = []                  # extra recipes from keywords we already searched, in case we need them
+    leftovers = []                  # extra NEW recipes from keywords we already searched, in case we need them
+    repeats = []                    # recipes the user has already seen, only used if we can't find enough new ones
 
     # first pass: a few recipes from each keyword, in order
     for kw in keywords:
@@ -162,25 +165,38 @@ def find_recipes(keywords, count=RECIPE_COUNT, per_keyword=PER_KEYWORD, fetch_co
 
         taken = 0
         for r in results:
-            if r["id"] in seen_ids:
+            rid = str(r["id"])
+            if rid in seen_ids:
+                continue
+            if rid in already_seen:          # the user has seen this one, save it for later in case we run short
+                repeats.append(r)
                 continue
             if taken < per_keyword and len(recipes) < count:
                 recipes.append(r)
-                seen_ids.add(r["id"])
+                seen_ids.add(rid)
                 taken += 1
             else:
                 leftovers.append(r)
         if taken:
             used.append(kw)
 
-    # second pass: if we're still short, fill the gaps from the leftovers
+    # second pass: if we're still short, fill the gaps from the new leftovers
     random.shuffle(leftovers)
     for r in leftovers:
         if len(recipes) >= count:
             break
-        if r["id"] not in seen_ids:
+        if str(r["id"]) not in seen_ids:
             recipes.append(r)
-            seen_ids.add(r["id"])
+            seen_ids.add(str(r["id"]))
+
+    # third pass: still short (the user has shuffled through most of what we found), so bring back some repeats
+    random.shuffle(repeats)
+    for r in repeats:
+        if len(recipes) >= count:
+            break
+        if str(r["id"]) not in seen_ids:
+            recipes.append(r)
+            seen_ids.add(str(r["id"]))
 
     random.shuffle(recipes)  # so the cards aren't grouped by keyword either
 

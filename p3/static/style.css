@@ -1,4 +1,3 @@
-
 /* AI-written */
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
@@ -380,7 +379,18 @@ a {
 
 .section-note {
   color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* heading on the left, Shuffle button on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-bottom: 1.5rem;
+  scroll-margin-top: 1rem;   /* keeps the heading from touching the top when the page jumps back after a shuffle */
 }
 
 .recipes {
@@ -481,11 +491,52 @@ details li {
   margin-bottom: 0.4rem;
 }
 
-.back-link {
+/* ---------- Shuffle and back buttons ---------- */
+
+.actions {
   display: flex;
-  width: fit-content;
-  margin: 2rem auto 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
+
+.shuffle-form {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* the main action (Shuffle): filled green */
+.button-primary {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+/* the secondary action (Try another ZIP code): empty fill with just the green outline */
+.button-outline {
+  background: transparent;
+}
+
+/* both buttons share the exact same hover: lavender fill, green text (the small lift comes from .button:hover) */
+.button-primary:hover,
+.button-outline:hover {
+  background: var(--lavender);
+  color: var(--forest);
+}
+
+/* both buttons sit side by side, same height, no extra margins pushing them apart */
+.actions .back-link,
+.actions .shuffle-form {
+  margin: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  width: fit-content;
+}
+
+
 
 /* ---------- Footer ---------- */
 
@@ -539,6 +590,18 @@ details li {
 
   .recipes {
     grid-template-columns: 1fr;
+  }
+
+  .shuffle-form,
+  .shuffle-form .button,
+  .actions,
+  .actions .button {
+    width: 100%;
+  }
+
+  /* on phones the buttons stack, with Shuffle on top since it's the main action */
+  .actions {
+    flex-direction: column-reverse;
   }
 
   .recipe-header,

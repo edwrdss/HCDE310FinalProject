@@ -61,5 +61,54 @@
         "state": "CA",
         "latitude": 37.4673,
         "longitude": -122.1388
+    },
+    {
+        "zip": "83864",
+        "city": "Sandpoint",
+        "state": "ID",
+        "latitude": 48.312,
+        "longitude": -116.5332
+    },
+    {
+        "zip": "95014",
+        "city": "Cupertino",
+        "state": "CA",
+        "latitude": 37.318,
+        "longitude": -122.0449
+    },
+    {
+        "zip": "96701",
+        "city": "Aiea",
+        "state": "HI",
+        "latitude": 21.3908,
+        "longitude": -157.9332
+    },
+    {
+        "zip": "33070",
+        "city": "Tavernier",
+        "state": "FL",
+        "latitude": 25.0108,
+        "longitude": -80.5218
+    },
+    {
+        "zip": "94022",
+        "city": "Los Altos",
+        "state": "CA",
+        "latitude": 37.3814,
+        "longitude": -122.1258
+    },
+    {
+        "zip": "04476",
+        "city": "Penobscot",
+        "state": "ME",
+        "latitude": 44.4344,
+        "longitude": -68.7574
+    },
+    {
+        "zip": "13338",
+        "city": "Forestport",
+        "state": "NY",
+        "latitude": 43.4737,
+        "longitude": -75.1787
     }
 ]
