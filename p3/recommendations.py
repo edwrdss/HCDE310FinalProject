@@ -1,27 +1,27 @@
 # food keywords for each temperature band (these come from temperature_band() in weather.py)
 TEMP_KEYWORDS = {
-    "freezing": ["soup", "stew", "warming", "casserole", "cheesy", "noodles", "rich", "decadent", "comforting"],
-    "cold": ["comfort food", "stew", "soup", "pasta bake", "curry", "baked", "hearty", "rich", "warm", "comforting", "vegetables", "curry", "cheesy", "bake", "casserole", "roasted", "slow-cooked", "savory", "spicy"],
-    "mild": ["pasta", "sandwich", "stir fry", "salad", "grilled", "roasted", "burger", "pizza", "hearty", "earthy"],
-    "warm": ["salad", "grilled", "tacos", "refreshing", "tangy", "seared", "savory", "charred", "fresh"],
-    "hot": ["refreshing", "noodles", "salad", "summery", "summer", "zesty", "bright", "fresh"],
+    "freezing": ["soup", "stew", "warming", "casserole", "cheesy", "noodles", "rich", "decadent", "comforting", "creamy", "mashed potatoes", "hot pot", "chowder"],
+    "cold": ["comfort food", "stew", "soup", "pasta bake", "curry", "baked", "hearty", "rich", "warm", "comforting", "vegetables", "ramen", "cheesy", "bake", "casserole", "roasted", "slow-cooked", "savory", "spicy", "lasagna", "pot roast", "chili"],
+    "mild": ["pasta", "sandwich", "stir fry", "salad", "grilled", "roasted", "burger", "pizza", "hearty", "earthy", "wraps", "falafel", "quesadilla", "wraps"],
+    "warm": ["salad", "grilled", "tacos", "refreshing", "tangy", "seared", "savory", "charred", "fresh", "salsa", "avocado", "lemon", "poke bowl"],
+    "hot": ["refreshing", "noodles", "salad", "summery", "summer", "zesty", "bright", "fresh", "chilled", "cold noodles", "cucumber", "sushi", "no-cook", "spring rolls"],
 }
 
 # food keywords for each condition (these are the words in WMO_CODES in weather.py)
 CONDITION_KEYWORDS = {
-    "clear": [],
-    "mostly clear": [],
-    "partly cloudy": ["pasta"],
-    "overcast": ["comfort", "baked"],
-    "foggy": ["stew", "soup", "porridge", "warming"],
-    "drizzly": ["soup", "ramen", "noodles"],
-    "rainy": ["soup", "stew", "ramen", "comfort", "easy"],
-    "heavy rain": ["stew", "chili", "pot pie", "baked"],
-    "freezing drizzle": ["soup", "casserole", "easy"],
-    "freezing rain": ["stew", "casserole"],
-    "snowy": ["stew", "baked", "hearty", "cheesy", "comforting"],
-    "heavy snow": ["chili", "stew", "casserole", "noodles", "hearty", "homecooked"],
-    "stormy": ["comfort food", "mac and cheese", "pot pie", "soup", "hearty", "warm", "fragrant"],
+    "clear": ["barbecue", "grilled", "picnic"],
+    "mostly clear": ["wraps", "rice bowl", "Mediterranean"],
+    "partly cloudy": ["pasta", "skillet", "flatbread"],
+    "overcast": ["comfort", "creamy", "lasagna", "baked"],
+    "foggy": ["stew", "soup", "porridge", "warming", "congee", "chowder"],
+    "drizzly": ["soup", "ramen", "noodles", "miso", "pho", "broth"],
+    "rainy": ["soup", "stew", "ramen", "comfort", "easy", "curry", "dumplings", "one-pot"],
+    "heavy rain": ["stew", "chili", "pot pie", "baked", "braised", "slow-cooked"],
+    "freezing drizzle": ["soup", "casserole", "easy", "chowder", "creamy", "baked potatoes"],
+    "freezing rain": ["stew", "casserole", "hot pot", "pot roast", "dumplings"],
+    "snowy": ["stew", "baked", "hearty", "cheesy", "comforting", "risotto", "shepherd's pie", "mashed potatoes"],
+    "heavy snow": ["chili", "stew", "casserole", "noodles", "hearty", "homecooked", "braised", "pot roast", "chowder"],
+    "stormy": ["comfort food", "mac and cheese", "pot pie", "soup", "hearty", "warm", "fragrant", "creamy", "homemade", "slow-cooked"],
 }
 
 # takes the weather dict from weather.py and returns a list of food keywords

@@ -40,5 +40,12 @@
         "state": "WA",
         "latitude": 47.9199,
         "longitude": -122.3019
+    },
+    {
+        "zip": "32003",
+        "city": "Orange Park",
+        "state": "FL",
+        "latitude": 30.1063,
+        "longitude": -81.716
     }
 ]

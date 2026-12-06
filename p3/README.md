@@ -1,30 +1,44 @@
 ## Who it's for
-the specific group, and the problem they hav
+Our project is designed for college students who cook for themselves but struggle to decide what to make. They might find themselves repeatedly cooking the same meals because they are familiar, convenient, and take less time. We wanted to create a way for students to discover new recipes in a personalized way by connecting to their location weather, while reducing the amount of time and effort spent deciding what to eat.
 
 ## What they get
-what your project gives them that they can't get from your sources in separate tabs, or from an app that already exists
+Our website recommends recipes based on the current weather conditions of a user's location. A user enters their ZIP code, then users can receives six recipe recommendations that correspond to their local weather.
+
+Although users could look up their weather and browse recipes separately, our website connects these two resources and makes personalized recommendations for them. For example, on a cold and rainy day, a user might receive warm and comforting meal recommendations, while on a hot and sunny day, they may receive lighter and more refreshing suggestions.
 
 ## Design choices, and why
-where it lives (web page, chat, email, a screen, something physical), when it acts, what it remembers, and what happens when things go wrong 
-(the API is down, it finds nothing, the user makes a mistake)
+Our project is a website, and we chose this because it's easily accessible through a browser and doesn't require users to download an app or make an account to access it.
+
+The website generates recommendations when a user types and submits a zip code. This allows them to receive recommendations based on their current weather conditions whenever they need meal inspiration.
+
+Our project saves previous searched locations, which includes fields like ZIP codes, cities, states, and coordinates, in our locations.json file. This makes the zip-to-location process more efficient by reducing unnecessary API calls if a ZIP code has already been searched. But, we don't save weather information because it is constantly changing.
+
+For error cases, our website checks that a user has entered a five digit ZIP code before making an API request. If an API fails or the ZIP code doesn't exist, our website will show an error message instead of crashing. 
 
 ## Technical choices, and why
-your two outside resources, your depth item, and what you save in JSON
+For outside resources, we used Zippopotam.us to help convert a user's ZIP code into latitude and longitude coordinates, Open-Meteo API that grabs the current weather condition information of the ZIP code's coordinates, and RecipeAPI to get recipes and corresponding recipe information based on generated keywords. We chose these resources because each helps to collect information that we needed to connect weather conditions with meal recommendations. 
+
+Our depth item is "made for a place" because our website is personalized for a user’s location and corresponds to the weather circumstances they are experiencing in the location they search for. 
+
+We use locations.json to store previously searched zip code information. Before requesting coordinates from Zippopotam, the site will check if the ZIP code or location has already been saved on the JSON file. If it hasn't, the corresponding information will be grabbed from Zippopotam and then saved to locations.json. 
 
 ## How to run it
-numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.
+1. Clone this repository and open it in VSCode.
+2. Open the terminal and create a virtual environment: python3 -m venv .venv
+3. Activate the virtual environment: source .venv/bin/activate
+4. Install teh required dependencies: pip install -r requirements.txt
+5. In the terminal type in: cd p3
+6. Create an .env file using .env.example as a reference and insert your RecipeAPI key
+7. Start the Flask application: python3 app.py
+8. Copy and paste http://127.0.0.1:5001/ in your browser.
 
 ## What's hand-written vs. AI-generated
-a one-sentence summary and a link to your P3/ai_use.md with more details.
+Almost all the code in the .py files were AI-written, while the files with answers or responses to questions or explanations as well as the flow diagram were hand-written. More in depth information on our AI usage can be found in our ai_use.md file here: 
 
-## Limitations and next steps
-be honest; this is a sign you know your project, not a weakness.
-
-## Limitations
-2–4 things it doesn't do well yet, and why
-
-## Think about
-data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
+## Limitations 
+Our website currently only supports US ZIP codes which limits accessibility to any users outside the US. In RecipeAPI, there is a limit to the number of free API requests per month, which limits how many searches our website can support. The keywords and preferences we have created are subjective, which means they might not align exactly with a user's preference. For example, a user will be recommended a soup if their weather is rainy, but they may prefer something light and refreshing instead. 
 
 ## Next steps
-the 2–3 changes you'd make next, most important first, and what each would fix. At least one should come from your testing with people. Example: "Testers didn't notice the save button, so we'd move it next to each result."
+1. Add a recipe shuffle button in case the user doesn't prefer any of the suggested recipe the first time. This would offer a wider range of options for the user and allow them to explore other recipe options. 
+2. 
+3. 

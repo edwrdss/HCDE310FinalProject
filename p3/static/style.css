@@ -1,246 +1,572 @@
+
 /* AI-written */
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
 /* ---------- Colors and basics ---------- */
+
 :root {
-  --cream: #FFFBE8;        /* page background */
-  --butter: #FFF3C2;       /* cards and soft sections */
-  --butter-deep: #FFE98A;  /* borders and chips */
-  --pink: #FF2E93;         /* hot pink for decoration */
-  --pink-deep: #D6006F;    /* hot pink for buttons and text (easier to read) */
-  --pink-soft: #FFE0F0;    /* light pink for message boxes */
-  --ink: #3B2A22;          /* warm dark brown for text */
-  --ink-soft: #6B564A;     /* softer brown for small text */
-  --radius: 18px;
+  --cream: #F7F7EF;
+  --matcha: #DDE9BB;
+  --lavender: #E5D7F5;
+  --forest: #284C36;
+  --ink: #354439;
+  --muted: #626E5F;
+  --border: #D6DCD0;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: ui-rounded, "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
-  line-height: 1.5;
+  background: var(--cream);
   color: var(--ink);
-  background-color: var(--cream);
-  /* tiny pink polka dots */
-  background-image: radial-gradient(rgba(255, 46, 147, 0.12) 2px, transparent 2px);
-  background-size: 28px 28px;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
 }
 
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.15rem; }
-a { color: var(--pink-deep); }
+h1, h2, h3, .brand, .temp {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--forest);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
 
-/* ---------- Header and footer ---------- */
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--forest);
+}
+
+/* ---------- Navigation ---------- */
+
 .site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
-  background: var(--butter);
-  border-bottom: 4px solid var(--pink);
+  padding: 1.2rem clamp(1.25rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--border);
 }
+
 .brand {
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: 2rem;
+  font-weight: 700;
   text-decoration: none;
-  color: var(--ink);
 }
-.nav-link { font-weight: 700; text-decoration: none; }
-.nav-link:hover, .nav-link:focus-visible { text-decoration: underline; }
+
+.brand span {
+  color: var(--forest);
+}
+
+.nav-link {
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- General page layout ---------- */
 
 .page {
   flex: 1;
   width: 100%;
-  max-width: 880px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: 2.5rem 1.5rem 3rem;
 }
 
-.produce-row {
-  text-align: center;
-  font-size: 1.8rem;
-  letter-spacing: 0.6rem;
-  padding: 1rem 0 1.5rem;
-}
+/* ---------- Homepage ---------- */
 
-/* ---------- Cards ---------- */
-.card {
-  position: relative;
-  background: var(--butter);
-  border: 3px solid var(--butter-deep);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  box-shadow: 6px 6px 0 var(--pink);
-}
-
-/* little emoji badge on a card's corner */
-.badge {
-  position: absolute;
-  top: -18px;
-  right: 16px;
-  font-size: 1.9rem;
-  background: var(--cream);
-  border: 3px solid var(--butter-deep);
-  border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-}
-
-/* ---------- Message box (errors and notes) ---------- */
-.message {
-  background: var(--pink-soft);
-  border: 2px solid var(--pink);
-  border-radius: 12px;
-  padding: 0.75rem 1rem;
-  margin: 0 0 1.25rem;
-  font-weight: 700;
-}
-
-/* ---------- Home page ---------- */
-.hero { text-align: center; padding: 2.5rem 1.5rem; }
-.hero-emoji { font-size: 2.6rem; margin: 0 0 0.5rem; }
-.lede { color: var(--ink-soft); font-size: 1.1rem; margin: 0 0 1.5rem; }
-
-.zip-form {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  align-items: flex-end;
-}
-.zip-form label {
-  flex-basis: 100%;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.zip-form input {
-  font: inherit;
-  font-size: 1.3rem;
-  width: 11rem;
-  padding: 0.6rem 0.9rem;
-  text-align: center;
-  color: var(--ink);
-  background: #fff;
-  border: 3px solid var(--butter-deep);
-  border-radius: 12px;
-}
-.zip-form input:focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 2px;
-  border-color: var(--pink);
-}
-
-.button {
-  font: inherit;
-  font-weight: 800;
-  font-size: 1.15rem;
-  padding: 0.65rem 1.6rem;
-  color: #fff;
-  background: var(--pink-deep);
-  border: 3px solid var(--pink-deep);
-  border-radius: 999px;
-  cursor: pointer;
-}
-.button:hover { background: var(--pink); border-color: var(--pink); }
-.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-/* ---------- Results page: weather ---------- */
-.weather { margin-bottom: 2.5rem; }
-.weather-top {
+.home-page {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
+  justify-content: center;
 }
-.weather-icon { font-size: 4rem; line-height: 1; }
-.temp { font-size: 3rem; font-weight: 800; line-height: 1; margin: 0; color: var(--pink-deep); }
-.place { margin: 0; font-size: 1.1rem; color: var(--ink-soft); }
+
+.hero {
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 1.75rem 0 1.5rem;
+}
+
+.hero .lede {
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Weather icons ---------- */
+
+/* Keeps the icons outlined instead of filled */
+
+.weather-cycle svg,
+.weather-icon,
+.button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+/* Green circle behind the homepage icon */
+
+.weather-cycle {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--matcha);
+  color: var(--forest);
+}
+
+.weather-cycle svg {
+  position: absolute;
+  inset: 22%;
+  width: 56%;
+  height: 56%;
+  opacity: 0;
+  animation: cycle 8s infinite;
+}
+
+/* Each weather icon appears for two seconds */
+
+.weather-cycle svg:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.weather-cycle svg:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.weather-cycle svg:nth-child(4) {
+  animation-delay: 6s;
+}
+
+@keyframes cycle {
+  0%, 25%, 100% {
+    opacity: 0;
+  }
+
+  5%, 20% {
+    opacity: 1;
+  }
+}
+
+/* ---------- ZIP code form ---------- */
+
+.zip-form {
+  width: 100%;
+  max-width: 520px;
+  margin: 2.75rem auto 0;
+  text-align: left;
+}
+
+.zip-form label {
+  display: block;
+  color: var(--forest);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.65rem;
+}
+
+.search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.zip-form input {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 1rem 1.4rem;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid #C5CEC0;
+  border-radius: 999px;
+}
+
+.zip-form input::placeholder {
+  color: #7A8277;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--forest);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s,
+              color 0.2s,
+              transform 0.2s;
+}
+
+/* Prevents the utensil icon from becoming oversized */
+
+.button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.button:hover {
+  background: var(--forest);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 4px;
+}
+
+/* ---------- Error messages ---------- */
+
+.message {
+  background: var(--lavender);
+  color: var(--forest);
+  border: 1px solid var(--forest);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  margin: 1.25rem 0;
+  font-weight: 600;
+}
+
+.hero .message {
+  max-width: 520px;
+  margin: 1.5rem auto;
+}
+
+/* ---------- Results page heading ---------- */
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--forest);
+  margin-bottom: 0.6rem;
+}
+
+.results-heading {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Weather card ---------- */
+
+.card {
+  border: 1px solid var(--forest);
+  border-radius: 20px;
+}
+
+.weather {
+  background: var(--matcha);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.weather-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.place {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.temp {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.condition {
+  color: var(--forest);
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.weather-icon {
+  width: clamp(65px, 12vw, 120px);
+  flex-shrink: 0;
+  color: var(--forest);
+  padding: 5px;
+}
+
+/* Additional weather information */
 
 .stats {
-  list-style: none;
-  padding: 0;
-  margin: 1.25rem 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 1rem 3rem;
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid #284C3640;
 }
+
 .stats li {
-  background: #fff;
-  border: 2px solid var(--butter-deep);
-  border-radius: 999px;
-  padding: 0.3rem 0.9rem;
-  font-weight: 700;
+  font-size: 0.85rem;
 }
 
-/* ---------- Results page: recipes ---------- */
-.section-title { margin: 0 0 1.5rem; }
-.recipes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.75rem;
+.stats strong {
+  display: block;
+  color: var(--forest);
+  font-size: 1.15rem;
 }
-.recipe { padding-top: 2rem; }
-.recipe h3 { margin-bottom: 0.6rem; }
 
-.chips {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.chips li {
-  background: #fff;
-  border: 2px solid var(--butter-deep);
-  border-radius: 999px;
-  padding: 0.1rem 0.7rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.recipe .description { color: var(--ink-soft); margin: 0 0 0.75rem; }
-
-details {
-  background: #fff;
-  border: 2px solid var(--butter-deep);
-  border-radius: 12px;
-  padding: 0.5rem 0.9rem;
-  margin-top: 0.6rem;
-}
-summary { cursor: pointer; font-weight: 800; color: var(--pink-deep); }
-summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
-details ul, details ol { margin: 0.6rem 0 0.4rem; padding-left: 1.3rem; }
-details li { margin-bottom: 0.35rem; }
-
-.back-link { display: inline-block; margin-top: 2rem; font-weight: 800; }
+/* ---------- Interactive map ---------- */
 
 #map {
   height: 280px;
   margin-bottom: 2.5rem;
-  border: 3px solid var(--butter-deep);
-  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
-/* ---------- Small touch of motion (turned off if the user prefers less) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-emoji, .weather-icon { animation: bob 3s ease-in-out infinite; }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+/* ---------- Recipe section ---------- */
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 0.35rem;
+}
+
+.section-note {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.recipe {
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Alternating lavender and green recipe headers */
+
+.recipe-header {
+  padding: 1.25rem 1.5rem;
+  background: var(--lavender);
+  border-bottom: 1px solid var(--forest);
+}
+
+.recipe:nth-child(even) .recipe-header {
+  background: var(--matcha);
+}
+
+.recipe h3 {
+  font-size: 1.55rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.recipe-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* ---------- Recipe details ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.chips li {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Expandable ingredients and instructions ---------- */
+
+details {
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 0;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '+';
+  font-size: 1.3rem;
+}
+
+details[open] summary::after {
+  content: '−';
+}
+
+details ul, details ol {
+  padding-left: 1.3rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+details li {
+  margin-bottom: 0.4rem;
+}
+
+.back-link {
+  display: flex;
+  width: fit-content;
+  margin: 2rem auto 0;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.25rem;
+  color: var(--forest);
+  font-size: 0.85rem;
+}
+
+/* ---------- Mobile layout ---------- */
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .brand {
+    font-size: 1.7rem;
+  }
+
+  .page {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .hero {
+    padding: 2rem 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .hero .lede {
+    font-size: 1rem;
+  }
+
+  .weather-cycle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .zip-form {
+    margin-top: 2rem;
+  }
+
+  .recipes {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-header,
+  .recipe-body {
+    padding: 1rem;
+  }
+
+  .stats {
+    gap: 1rem 1.5rem;
   }
 }
 
-/* ---------- Phones ---------- */
-@media (max-width: 520px) {
-  .site-header { padding: 0.8rem 1rem; }
-  .card { padding: 1.25rem; }
-  .produce-row { font-size: 1.4rem; letter-spacing: 0.35rem; }
+/* ---------- Reduced motion accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-cycle svg {
+    animation: none;
+  }
+
+  .weather-cycle svg:first-child {
+    opacity: 1;
+  }
+
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
 }

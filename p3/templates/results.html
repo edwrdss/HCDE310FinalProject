@@ -1,52 +1,94 @@
+
 <!-- AI-written -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Weather and Recipes</title>
+  <title>BiteCast | Your Weather and Recipes</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/">🥕 What's Cooking?</a>
+    <a class="brand" href="/">bitecast<span>*</span></a>
     <a class="nav-link" href="/">Home</a>
   </header>
 
   <main class="page">
 
-    <!-- shows an error or "no results" note only if app.py sent one -->
-    {% if message %}<p class="message" role="alert">{{ message }}</p>{% endif %}
+    <p class="eyebrow">Your daily food forecast</p>
+    <h1 class="results-heading">A little taste of today.</h1>
 
-    <!-- a weather emoji that matches the condition (falls back to a thermometer) -->
-    {% set icons = {
-      'clear': '☀️', 'mostly clear': '🌤️', 'partly cloudy': '⛅', 'overcast': '☁️',
-      'foggy': '🌫️', 'drizzly': '🌦️', 'rainy': '🌧️', 'heavy rain': '🌧️',
-      'freezing drizzle': '🌧️', 'freezing rain': '🌧️', 'snowy': '🌨️',
-      'heavy snow': '❄️', 'stormy': '⛈️'
-    } %}
+    {% if message %}
+      <p class="message" role="alert">{{ message }}</p>
+    {% endif %}
 
+    <!-- Current weather -->
     <section class="card weather">
-      <span class="badge" aria-hidden="true">🍋</span>
       <div class="weather-top">
-        <span class="weather-icon" aria-hidden="true">{{ icons.get(weather.condition, '🌡️') }}</span>
         <div>
+          <p class="place">
+            {{ weather.city }}, {{ weather.state }} ({{ zip_code }})
+          </p>
+
           {% if weather.temperature_f is not none %}
             <p class="temp">{{ weather.temperature_f }}°F</p>
           {% endif %}
-          <p class="place">It's {{ weather.summary }} in {{ weather.city }}, {{ weather.state }} ({{ zip_code }})</p>
+
+          <p class="condition">{{ weather.summary|capitalize }}</p>
         </div>
+
+        <!-- Displays an icon based on the current weather -->
+        <svg class="weather-icon" viewBox="0 0 24 24" aria-hidden="true">
+
+          {% if weather.condition in ['clear', 'mostly clear'] %}
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+
+          {% elif weather.condition in ['snowy', 'heavy snow'] %}
+            <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"/>
+
+          {% elif weather.condition == 'stormy' %}
+            <path d="M6 15a5 5 0 1 1 1-9 6 6 0 0 1 11 2 4 4 0 0 1 0 8M13 13l-4 5h4l-2 4"/>
+
+          {% elif weather.condition in ['rainy','heavy rain','drizzly','freezing drizzle','freezing rain'] %}
+            <path d="M6 15a5 5 0 1 1 1-9 6 6 0 0 1 11 2 4 4 0 0 1 0 8M8 16l-2 5m7-5-2 5m7-5-2 5"/>
+
+          {% elif weather.condition == 'foggy' %}
+            <path d="M5 13a4 4 0 1 1 2-7 6 6 0 0 1 11 2 4 4 0 0 1 1 5M3 16h18M5 20h14"/>
+
+          {% elif weather.condition == 'partly cloudy' %}
+            <path d="M10 2v2M3 5l2 2M2 12h2M17 5l-2 2M6 12a4 4 0 1 1 8-1M7 21a4 4 0 1 1 1-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7Z"/>
+
+          {% else %}
+            <path d="M6 19a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8Z"/>
+          {% endif %}
+        </svg>
       </div>
 
-      <!-- each pill only appears if the weather API gave us that piece of info -->
+      <!-- Additional weather information -->
       <ul class="stats">
-        {% if weather.feels_like_f is not none %}<li>Feels like {{ weather.feels_like_f }}°F</li>{% endif %}
-        {% if weather.wind_mph is not none %}<li>Wind {{ weather.wind_mph }} mph</li>{% endif %}
-        {% if weather.humidity_pct is not none %}<li>Humidity {{ weather.humidity_pct }}%</li>{% endif %}
+        {% if weather.feels_like_f is not none %}
+          <li>Feels like
+            <strong>{{ weather.feels_like_f }}°F</strong>
+          </li>
+        {% endif %}
+
+        {% if weather.wind_mph is not none %}
+          <li>Wind
+            <strong>{{ weather.wind_mph }} mph</strong>
+          </li>
+        {% endif %}
+
+        {% if weather.humidity_pct is not none %}
+          <li>Humidity
+            <strong>{{ weather.humidity_pct }}%</strong>
+          </li>
+        {% endif %}
       </ul>
     </section>
 
-    <!-- map of the ZIP code's location, drawn with Leaflet -->
+    <!-- Existing Leaflet map code -->
     {% if weather.latitude is defined and weather.longitude is defined %}
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -76,52 +118,83 @@
       </script>
     {% endif %}
 
+    <!-- Recipe recommendations -->
     {% if recipes %}
-      <h2 class="section-title">Recipes to match your weather</h2>
+      <h2 class="section-title">On today's menu</h2>
+      <p class="section-note">Recipes inspired by the weather outside.</p>
 
       <div class="recipes">
-        {% set fruit = ['🍅', '🥕', '🍓', '🥦'] %}
         {% for recipe in recipes %}
           <article class="card recipe">
-            <span class="badge" aria-hidden="true">{{ fruit[loop.index0 % 4] }}</span>
-            <h3>{{ recipe.title }}</h3>
 
-            <!-- quick facts; each one only shows if the recipe has it -->
-            <ul class="chips">
-              {% if recipe.prep_time is not none %}<li>Prep {{ recipe.prep_time }} min</li>{% endif %}
-              {% if recipe.cook_time is not none %}<li>Cook {{ recipe.cook_time }} min</li>{% endif %}
-              {% if recipe.servings is not none %}<li>{{ recipe.servings }} servings</li>{% endif %}
-              {% if recipe.difficulty %}<li>{{ recipe.difficulty|capitalize }}</li>{% endif %}
-            </ul>
+            <div class="recipe-header">
+              <p class="eyebrow">Recipe {{ '%02d'|format(loop.index) }}</p>
+              <h3>{{ recipe.title }}</h3>
+            </div>
 
-            {% if recipe.description %}<p class="description">{{ recipe.description }}</p>{% endif %}
+            <div class="recipe-body">
+              <ul class="chips">
+                {% if recipe.prep_time is not none %}
+                  <li>Prep {{ recipe.prep_time }} min</li>
+                {% endif %}
 
-            <!-- click to open or close -->
-            <details>
-              <summary>Ingredients</summary>
-              {% if recipe.ingredients %}
-                <ul>{% for item in recipe.ingredients %}<li>{{ item }}</li>{% endfor %}</ul>
-              {% else %}
-                <p>Ingredient information is missing for this recipe.</p>
+                {% if recipe.cook_time is not none %}
+                  <li>Cook {{ recipe.cook_time }} min</li>
+                {% endif %}
+
+                {% if recipe.servings is not none %}
+                  <li>{{ recipe.servings }} servings</li>
+                {% endif %}
+
+                {% if recipe.difficulty %}
+                  <li>{{ recipe.difficulty|capitalize }}</li>
+                {% endif %}
+              </ul>
+
+              {% if recipe.description %}
+                <p class="description">{{ recipe.description }}</p>
               {% endif %}
-            </details>
 
-            <details>
-              <summary>Instructions</summary>
-              {% if recipe.instructions %}
-                <ol>{% for step in recipe.instructions %}<li>{{ step }}</li>{% endfor %}</ol>
-              {% else %}
-                <p>Instructions are missing for this recipe.</p>
-              {% endif %}
-            </details>
+              <!-- Expandable ingredients -->
+              <details>
+                <summary>Ingredients</summary>
+
+                {% if recipe.ingredients %}
+                  <ul>
+                    {% for item in recipe.ingredients %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <p>Ingredient information is missing for this recipe.</p>
+                {% endif %}
+              </details>
+
+              <!-- Expandable instructions -->
+              <details>
+                <summary>Instructions</summary>
+
+                {% if recipe.instructions %}
+                  <ol>
+                    {% for step in recipe.instructions %}
+                      <li>{{ step }}</li>
+                    {% endfor %}
+                  </ol>
+                {% else %}
+                  <p>Instructions are missing for this recipe.</p>
+                {% endif %}
+              </details>
+            </div>
           </article>
         {% endfor %}
       </div>
     {% endif %}
 
-    <a class="back-link" href="/">&larr; Try another ZIP code</a>
+    <a class="button back-link" href="/">← Try another ZIP code</a>
   </main>
 
-  <footer class="produce-row" aria-hidden="true">🍅 🥕 🍋 🍓 🥦 🍑 🥑 🍆</footer>
+  <footer class="site-footer">
+    Good food in every forecast.
+  </footer>
 </body>
 </html>
