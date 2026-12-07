@@ -5,5 +5,19 @@
         "state": "TX",
         "latitude": 29.4032,
         "longitude": -95.0734
+    },
+    {
+        "zip": "98005",
+        "city": "Bellevue",
+        "state": "WA",
+        "latitude": 47.615,
+        "longitude": -122.1663
+    },
+    {
+        "zip": "98275",
+        "city": "Mukilteo",
+        "state": "WA",
+        "latitude": 47.9199,
+        "longitude": -122.3019
     }
 ]
